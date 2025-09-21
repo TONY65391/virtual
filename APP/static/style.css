@@ -4,10 +4,22 @@
     transition: all 0.5s ease-out;
     box-sizing: border-box;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
 }
 :root{
     --orange: rgb(253, 71, 4);
     --pink: rgb(226, 49, 78);
+}
+header.scroll{
+    background: white;
+    color: black;
+    padding: 10px 0;
+}
+header.scroll ul li a{
+    color: black;
+}
+header.scroll nav div{
+    background: black;
 }
 header{
     display: flex;
@@ -16,10 +28,12 @@ header{
     padding: 20px 0;
     width: min(100%, 1500px);
     margin: auto;
+    margin-top: 20px;
     height: 100px;
     position: sticky;
     top: 0;
     z-index: 2;
+    background: transparent;
 }
 header img{
     width: 170px;
@@ -123,6 +137,26 @@ header nav div:last-child{
     width: 15px;
 }
 
+/* TOP */
+.top{
+    position: fixed;
+    bottom: 3%;
+    right: 1%;
+    z-index: 2;
+    padding: 10px;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 3px 2px 30px rgba(0,0,0,0.5);
+    cursor: pointer;
+    scale: 1;
+}
+.top:hover{
+    box-shadow: 3px 2px 30px rgba(0,0,0,0.9);
+}
+.top.shrink{
+    scale: 0;
+}
+
 /* FIRST SECTION */
 main{
     width: min(100%, 1500px);
@@ -135,7 +169,7 @@ main{
     background-size: cover;
     background-position: right;
     background-repeat: no-repeat;
-    margin-top: -100px;
+    margin-top: -120px;
     position: relative;
 }
 #home div{
@@ -191,7 +225,7 @@ main{
 
 /* SECOND SECTION */
 #how-it-works{
-    border: 2px solid red;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -204,7 +238,136 @@ main{
     span{color: var(--pink); text-shadow: 1px 1px 1px black;}
 }
 #how-it-works img{
-    width: 50%;
+    width: min(90%, 650px);
+}
+#how-it-works a, #benefits a, #getting-started a{
+    display: block;
+    margin-top: 50px;
+    padding: 10px 40px;
+    width: fit-content;
+    border-radius: 20px;
+    background: var(--orange);
+    text-decoration: none;
+    color: white;
+    box-shadow: 5px 5px 2px rgba(0,0,0,0.8);
+    transition: box-shadow 0.5s ease, transform 0.5s ease;
+    margin-bottom: 200px;
+}
+#how-it-works a:hover, #benefits a:hover, #getting-started a:hover{
+    box-shadow: 0px 0px 0px rgba(0,0,0,0.5);
+    transform: translate(5px, 5px);
+}
+#how-it-works svg{
+    position: absolute;
+    left: 0;
+    bottom: 0;
+}
+
+/* BENEFITS */
+#benefits{
+    background: rgb(241, 239, 239);
+    text-align: center;
+}
+#benefits h2{
+    font-variant: small-caps;
+    font-size: 40px;
+    width: min(1200px, 90%);
+    margin: auto;
+    text-transform: capitalize;
+}
+#benefits .first,
+#benefits .second{
+    width: min(1200px, 90%);
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    text-align: center;
+
+    @media(width < 65em){
+        grid-template-columns: 1fr;
+    }
+}
+#benefits .first div,
+#benefits .second div{
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0px 10px 10px 5px rgba(0,0,0,0.2);
+}
+#benefits .first div i,
+#benefits .second div i{
+    color: blue;
+    font-size: 40px;
+    margin: 20px 0;
+}
+#benefits .first div h3,
+#benefits .second div h3{
+    font-variant: small-caps;
+}
+#benefits .first div p,
+#benefits .second div p{
+    line-height: 1.5;
+    margin-top: 10px;
+    color: rgb(49, 48, 48);
+}
+#benefits .second{
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 0px;
+    width: min(900px, 90%);
+
+    @media(width < 65em){
+        grid-template-columns: 1fr;
+    }
+}
+#benefits a{
+    display: block;
+    margin: auto;
+    margin-top: 50px;
+}
+
+/* THIRD SECTION */
+#getting-started{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: min(1200px, 90%);
+    gap: 40px;
+    padding: 50px 0;
+    margin: auto;
+}
+#getting-started img{
+    width: 100%;
+    border-radius: 20px;
+}
+#getting-started i{
+    color: var(--pink);
+    font-size: 20px;
+}
+#getting-started h2{
+    font-size: 45px;
+    font-variant: small-caps;
+    margin-bottom: 20px;
+}
+#getting-started h2 span{
+    color: var(--pink);
+}
+#getting-started p{
+    line-height: 1.5;
+}
+#getting-started ul{
+    margin-top: 20px;
+}
+#getting-started ul li{
+    list-style: none;
+    margin-top: 10px;
+    line-height: 1.5;
+    display: flex;
+    align-items: top;
+    gap: 5px;
+    color: rgb(102, 100, 100);
+}
+#getting-started a{
+    margin-bottom: 0;
 }
 
 @media screen and (max-width: 70em) {
@@ -214,23 +377,19 @@ main{
     header nav{
         display: flex;
     }
-    /* body{background: green;} */
-
 }
 
 @media screen and (max-width: 768px) {
-    /* body{background: blue;}  */
+
     header{
-        height: 50px;
+        padding: 20px 0;
     }
     #home{
         height: 600px;
-        margin-top: -50px;
-        background-position: 100% 100%;
-        /* background-size: cover 100%; */
+        /* margin-top: -50px; */
+        background-position: 100% 100%
     }
     #home div{
-        /* width: 100%; */
         padding: 0 20px;
     }
     #home div h2{
@@ -238,9 +397,30 @@ main{
         padding: 10px 20px;
     }
     #home div h1{
-        font-size: 35px;
+        font-size: 30px;
     }
     #home div a{
         padding: 5px 50px;
     }   
+
+    #how-it-works h2{
+        font-size: 25px;
+    }
+
+    #benefits h2{
+        font-size: 25px;
+    }
+    #benefits img{
+        width: 200px;
+    }
+    #benefits .first{
+        grid-template-columns: 1fr;
+    }
+
+    #getting-started{
+        grid-template-columns: 1fr;
+    }
+    #getting-started h2{
+        font-size: 30px;
+    }
 }
